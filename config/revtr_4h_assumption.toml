@@ -1,0 +1,9 @@
+# Experiment assumption authorized by the user; upstream root cause unconfirmed.
+# Raw timestamps remain in the dataset. Only RevTr association timing is adjusted.
+[association]
+revtr_time_correction_seconds = -14400.0
+
+# Full-day nested paths with inference provenance exceed the 2 GiB default.
+[local]
+memory_limit_gib = 3
+threads = 2

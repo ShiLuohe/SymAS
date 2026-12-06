@@ -1,0 +1,33 @@
+# Used by: python -m processing.build_day --day 2026-09-15
+# Date is always supplied on the command line. Windows include both endpoints.
+[pairing]
+start_gap_min_seconds = 3.0
+start_gap_max_seconds = 20.0
+transition_gap_min_seconds = 0.0
+transition_gap_max_seconds = 5.0
+# Mutual candidate uniqueness is always required; no nearest-neighbor selection.
+
+[revtr]
+require_reaches = true
+allow_fallback = false
+exclude_hop_types = [12]
+
+[association]
+max_time_gap_seconds = 300.0
+revtr_time_correction_seconds = 0.0
+allow_revtr_site_proxy = true
+require_complete_as_paths = false
+# Adjusted RevTr Unix time = raw time + correction. Forward times are unaffected.
+# Use config/revtr_4h_assumption.toml to apply the assumed -14400 s correction.
+
+[paths]
+max_graph_nodes = 512
+
+[bigquery]
+project = "measurement-lab"
+max_scan_gib = 80.0
+page_size = 20000
+
+[local]
+memory_limit_gib = 2
+threads = 4
